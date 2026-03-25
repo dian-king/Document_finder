@@ -1,0 +1,35 @@
+@model DocumentFinder.Models.Document
+
+@{
+    ViewData["Title"] = "Delete Document";
+}
+
+<h1>Delete Document</h1>
+
+<div class="alert alert-warning">
+    Are you sure you want to delete this document? (This will hide it from search/results.)
+</div>
+
+<h3 class="mb-3">@Model.Title</h3>
+
+<dl class="row">
+    <dt class="col-sm-3">Category</dt>
+    <dd class="col-sm-9">@Model.Category</dd>
+
+    <dt class="col-sm-3">Tags</dt>
+    <dd class="col-sm-9">@Model.Tags</dd>
+
+    <dt class="col-sm-3">Original file</dt>
+    <dd class="col-sm-9">@Model.OriginalFileName</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger">Yes, delete</button>
+        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</form>
+

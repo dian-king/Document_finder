@@ -1,0 +1,26 @@
+# Build outputs
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# ASP.NET / tooling
+.vs/
+
+# OS files
+Thumbs.db
+Desktop.ini
+
+# App data (SQLite DB)
+App_Data/
+
+# Uploaded documents (keep out of git)
+wwwroot/uploads/
+
+# Logs
+*.log
+

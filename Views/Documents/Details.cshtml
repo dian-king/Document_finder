@@ -1,0 +1,38 @@
+@model DocumentFinder.Models.Document
+
+@{
+    ViewData["Title"] = "Document Details";
+}
+
+<h1>@Model.Title</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Category</dt>
+    <dd class="col-sm-9">@Model.Category</dd>
+
+    <dt class="col-sm-3">Tags</dt>
+    <dd class="col-sm-9">@Model.Tags</dd>
+
+    <dt class="col-sm-3">Description</dt>
+    <dd class="col-sm-9">@Model.Description</dd>
+
+    <dt class="col-sm-3">Original file name</dt>
+    <dd class="col-sm-9">@Model.OriginalFileName</dd>
+
+    <dt class="col-sm-3">File size</dt>
+    <dd class="col-sm-9">@Model.FileSize bytes</dd>
+
+    <dt class="col-sm-3">Uploaded</dt>
+    <dd class="col-sm-9">@Model.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</dd>
+
+    <dt class="col-sm-3">Last updated</dt>
+    <dd class="col-sm-9">@Model.UpdatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</dd>
+</dl>
+
+<div class="d-flex gap-2">
+    <a asp-action="Download" asp-route-id="@Model.Id" class="btn btn-primary">Download</a>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">Edit</a>
+    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">Delete</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
+</div>
+

@@ -1,0 +1,128 @@
+@model DocumentFinder.Models.DocumentsIndexViewModel
+
+@{
+    ViewData["Title"] = "Documents";
+}
+
+<h1>Documents</h1>
+
+<form method="get" asp-action="Index" class="mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label">Search</label>
+            <input name="q" class="form-control" value="@Model.Query" placeholder="Title or description" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Category</label>
+            <input name="category" class="form-control" value="@Model.Category" placeholder="e.g. Finance" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Tag contains</label>
+            <input name="tag" class="form-control" value="@Model.Tag" placeholder="e.g. tax" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Sort</label>
+            <select name="sort" class="form-select">
+                @{
+                    var currentSort = Model.Sort ?? "Newest";
+                }
+
+                @if (currentSort == "Newest")
+                {
+                    <option value="Newest" selected>Newest</option>
+                }
+                else
+                {
+                    <option value="Newest">Newest</option>
+                }
+
+                @if (currentSort == "Oldest")
+                {
+                    <option value="Oldest" selected>Oldest</option>
+                }
+                else
+                {
+                    <option value="Oldest">Oldest</option>
+                }
+
+                @if (currentSort == "TitleAsc")
+                {
+                    <option value="TitleAsc" selected>Title A-Z</option>
+                }
+                else
+                {
+                    <option value="TitleAsc">Title A-Z</option>
+                }
+
+                @if (currentSort == "TitleDesc")
+                {
+                    <option value="TitleDesc" selected>Title Z-A</option>
+                }
+                else
+                {
+                    <option value="TitleDesc">Title Z-A</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <div class="mt-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Search</button>
+        <a asp-action="Create" class="btn btn-success">Add Document</a>
+    </div>
+</form>
+
+@if (Model.Documents.Count == 0)
+{
+    <div class="alert alert-info">No documents found.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Tags</th>
+                <th>Updated</th>
+                <th style="width: 200px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var doc in Model.Documents)
+        {
+            <tr>
+                <td>
+                    <a asp-action="Details" asp-route-id="@doc.Id">@doc.Title</a>
+                </td>
+                <td>@doc.Category</td>
+                <td>@doc.Tags</td>
+                <td>@doc.UpdatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                <td class="d-flex gap-2">
+                    <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@doc.Id">Edit</a>
+                    <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@doc.Id">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+@if (Model.TotalPages > 1)
+{
+    <nav aria-label="Pagination" class="mt-3">
+        <ul class="pagination">
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                var active = i == Model.PageNumber;
+                <li class="page-item @(active ? "active" : "")">
+                    <a class="page-link"
+                       href="@Url.Action("Index", new { page = i, q = Model.Query, category = Model.Category, tag = Model.Tag, sort = Model.Sort })">
+                        @i
+                    </a>
+                </li>
+            }
+        </ul>
+    </nav>
+}
+
